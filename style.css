@@ -73,7 +73,7 @@ body {
 
 /* الشبكة الثلاثية */
 .layout {
-  max-width: 1200px;
+  max-width: 1100px;
   margin: 20px auto;
   padding: 0 16px;
   display: grid;
@@ -309,4 +309,35 @@ select {
   .search-box {
     width: 140px;
   }
+}
+
+.post-image { display:block; width:100%; max-height:520px; object-fit:cover; border-radius:8px; margin:8px 0; background:#e4e6eb; }
+.img-preview { position:relative; margin-bottom:10px; }
+.img-preview img { display:block; width:100%; max-height:260px; object-fit:cover; border-radius:8px; margin-bottom:6px; }
+.create-post-footer { gap:8px; flex-wrap:wrap; }
+.create-post-footer select { flex:1; min-width:0; }
+img, textarea, input, select { max-width:100%; }
+input, textarea, select { font-size:16px; }
+
+/* الموبايل: شكل تطبيق فيسبوك */
+@media (max-width: 700px) {
+  body { padding-bottom: 56px; background:#e9ebee; }
+  .navbar { height:auto; flex-wrap:wrap; padding:8px 10px; gap:6px; }
+  .nav-right { flex:1; min-width:0; }
+  .logo { font-size:24px; }
+  .search-box { flex:1; width:auto; min-width:0; }
+  .nav-left { gap:6px; }
+  .user-badge { display:none; }
+  .btn-secondary, .btn-primary { padding:8px 12px; }
+  .nav-center {
+    position:fixed; bottom:0; left:0; right:0; z-index:150; background:#fff;
+    box-shadow:0 -1px 4px rgba(0,0,0,.12); justify-content:space-around; gap:0;
+  }
+  .nav-tab { flex:1; padding:14px 6px; border-bottom:none; border-top:3px solid transparent; }
+  .nav-tab.active { border-top-color:#1877f2; }
+  .layout { margin:8px auto; padding:0; gap:0; }
+  .card { border-radius:0; margin-bottom:8px; padding:12px; }
+  .action-btn { padding:10px; font-size:15px; }
+  .post-image { border-radius:0; margin-left:-12px; margin-right:-12px; width:calc(100% + 24px); max-width:none; }
+  .profile-header { flex-direction:row; }
 }
