@@ -43,6 +43,43 @@ const publishBtn = document.getElementById("publish-btn");
 const postsContainer = document.getElementById("posts-container");
 const searchInput = document.getElementById("search-input");
 
+// الصورة المرفقة بالمنشور (تُصغَّر قبل الحفظ)
+let pendingImage = null;
+const imgInput = document.getElementById("post-image");
+const imgPreview = document.getElementById("img-preview");
+const imgPreviewImg = document.getElementById("img-preview-img");
+
+function clearImage() {
+  pendingImage = null;
+  imgInput.value = "";
+  imgPreview.classList.add("hidden");
+  imgPreviewImg.removeAttribute("src");
+}
+
+document.getElementById("img-btn").addEventListener("click", () => imgInput.click());
+document.getElementById("img-remove-btn").addEventListener("click", clearImage);
+imgInput.addEventListener("change", () => {
+  const file = imgInput.files[0];
+  if (!file) return;
+  if (!file.type.startsWith("image/")) { alert("اختار ملف صورة."); clearImage(); return; }
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    const max = 800;
+    const scale = Math.min(1, max / Math.max(img.width, img.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.width * scale);
+    c.height = Math.round(img.height * scale);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    pendingImage = c.toDataURL("image/jpeg", 0.75);
+    URL.revokeObjectURL(url);
+    imgPreviewImg.src = pendingImage;
+    imgPreview.classList.remove("hidden");
+  };
+  img.onerror = () => { alert("مقدرتش أفتح الصورة دي."); clearImage(); };
+  img.src = url;
+});
+
 // حماية: تحويل أي نص إلى نص آمن قبل عرضه في الصفحة
 function escapeHTML(str) {
   return String(str).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
@@ -154,6 +191,7 @@ function renderPosts() {
         ${currentUser && post.authorId === currentUser.id ? `<button class="btn-secondary delete-btn" data-id="${post.id}">حذف</button>` : ""}
       </div>
       <div class="post-body">${escapeHTML(post.content)}</div>
+      ${post.image && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(post.image) ? `<img class="post-image" alt="صورة المنشور" src="${post.image}" />` : ""}
       <div class="post-actions">
         <button class="action-btn like-btn ${isLiked ? "liked" : ""}" data-id="${post.id}">
           👍 أعجبني (${post.likes})
@@ -237,13 +275,14 @@ publishBtn.addEventListener("click", () => {
   }
 
   const text = postText.value.trim();
-  if (!text) return;
+  if (!text && !pendingImage) return;
 
   const newPost = {
     id: Date.now(),
     authorId: currentUser.id,
     authorName: currentUser.name,
     content: text,
+    image: pendingImage,
     privacy: postPrivacy.value,
     likes: 0,
     likedBy: [],
@@ -251,8 +290,15 @@ publishBtn.addEventListener("click", () => {
   };
 
   posts.unshift(newPost);
+  try {
+    saveData();
+  } catch (e) {
+    posts.shift();
+    alert("مساحة التخزين على الجهاز امتلأت. جرب صورة أصغر أو احذف منشورات قديمة.");
+    return;
+  }
   postText.value = "";
-  saveData();
+  clearImage();
   updateUserUI();
   renderPosts();
 });
