@@ -84,7 +84,13 @@
       <!-- صندوق إنشاء منشور جديد -->
       <section class="card create-post">
         <textarea id="post-text" rows="3" placeholder="بماذا تفكر اليوم؟"></textarea>
+        <div id="img-preview" class="img-preview hidden">
+          <img id="img-preview-img" alt="" />
+          <button id="img-remove-btn" class="btn-secondary" type="button">إزالة الصورة</button>
+        </div>
+        <input type="file" id="post-image" accept="image/*" class="hidden" />
         <div class="create-post-footer">
+          <button id="img-btn" class="btn-secondary" type="button">📷 صورة</button>
           <select id="post-privacy">
             <option value="public">عام (يراه الجميع)</option>
             <option value="private">خاص (يظهر في مساحتي فقط)</option>
