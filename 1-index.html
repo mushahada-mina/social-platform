@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصتي الاجتماعية</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header class="navbar">
+    <div class="nav-right">
+      <div class="logo">منصتي</div>
+      <input type="text" id="search-input" class="search-box" placeholder="ابحث في المنشورات..." />
+    </div>
+
+    <div class="nav-center">
+      <button class="nav-tab active" data-view="feed">الرئيسية</button>
+      <button class="nav-tab" data-view="profile">ملفي الشخصي</button>
+    </div>
+
+    <div class="nav-left">
+      <span id="current-user-badge" class="user-badge">زائر</span>
+      <button id="auth-toggle-btn" class="btn-secondary">تسجيل الدخول</button>
+    </div>
+  </header>
+
+  <!-- نافذة تسجيل الدخول / إنشاء حساب جديد -->
+  <div id="auth-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="auth-title">تسجيل الدخول أو إنشاء حساب</h2>
+      <p class="hint">الحسابات والمنشورات محفوظة على هذا الجهاز فقط (تجريبي).</p>
+      
+      <input type="text" id="auth-name" placeholder="الاسم الكامل (مثال: أحمد علي)" />
+      <input type="text" id="auth-username" placeholder="اسم المستخدم (مثال: ahmed)" />
+      <input type="password" id="auth-password" placeholder="كلمة المرور (4 حروف على الأقل)" />
+      <input type="text" id="auth-bio" placeholder="نبذة قصيرة عنك (اختياري)" />
+      
+      <div class="modal-actions">
+        <button id="auth-submit-btn" class="btn-primary">دخول / إنشاء الحساب</button>
+        <button id="auth-logout-btn" class="btn-secondary hidden">تسجيل الخروج</button>
+        <button id="auth-close-btn" class="btn-secondary">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- الهيكل الرئيسي ذو 3 أعمدة -->
+  <div class="layout">
+    
+    <!-- العمود الأيمن: القائمة الجانبية -->
+    <aside class="sidebar right-sidebar">
+      <div class="card profile-mini">
+        <div class="avatar" id="side-avatar">؟</div>
+        <h3 id="side-name">زائر</h3>
+        <p id="side-bio" class="muted">سجّل دخولك لتخصيص صفحتك ونشر أفكارك.</p>
+      </div>
+
+      <div class="card menu-card">
+        <button class="menu-item" id="filter-all-btn">كل المنشورات</button>
+        <button class="menu-item" id="filter-mine-btn">منشوراتي فقط</button>
+      </div>
+    </aside>
+
+    <!-- العمود الأوسط: المحتوى والمنشورات -->
+    <main class="feed-column">
+      
+      <!-- بطاقة الملف الشخصي الديناميكية (تظهر عند اختيار "ملفي الشخصي") -->
+      <section id="profile-banner" class="card profile-banner hidden">
+        <div class="profile-header">
+          <div class="avatar large" id="profile-avatar">أ</div>
+          <div>
+            <h2 id="profile-full-name">اسم المستخدم</h2>
+            <p id="profile-username-text" class="muted">@username</p>
+            <p id="profile-bio-text">نبذة المستخدم تظهر هنا تلقائياً.</p>
+          </div>
+        </div>
+        <div class="profile-stats">
+          <span>عدد المنشورات: <strong id="profile-posts-count">0</strong></span>
+          <span>معرّف العزل: <strong id="profile-uid">#0000</strong></span>
+        </div>
+      </section>
+
+      <!-- صندوق إنشاء منشور جديد -->
+      <section class="card create-post">
+        <textarea id="post-text" rows="3" placeholder="بماذا تفكر اليوم؟"></textarea>
+        <div class="create-post-footer">
+          <select id="post-privacy">
+            <option value="public">عام (يراه الجميع)</option>
+            <option value="private">خاص (يظهر في مساحتي فقط)</option>
+          </select>
+          <button id="publish-btn" class="btn-primary">نشر</button>
+        </div>
+      </section>
+
+      <!-- قائمة المنشورات -->
+      <div id="posts-container"></div>
+    </main>
+
+    <!-- العمود الأيسر: إحصائيات وتنبيهات -->
+    <aside class="sidebar left-sidebar">
+      <div class="card">
+        <h4>حالة النظام</h4>
+        <ul class="status-list">
+          <li>التخزين: <strong>على هذا الجهاز</strong></li>
+          <li>المستخدمون المسجلون: <strong id="users-count">0</strong></li>
+        </ul>
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
