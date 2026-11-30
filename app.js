@@ -51,11 +51,13 @@ const imgPreviewImg = document.getElementById("img-preview-img");
 
 function clearImage() {
   pendingImage = null;
+  if (!imgInput) return;
   imgInput.value = "";
   imgPreview.classList.add("hidden");
   imgPreviewImg.removeAttribute("src");
 }
 
+if (imgInput) {
 document.getElementById("img-btn").addEventListener("click", () => imgInput.click());
 document.getElementById("img-remove-btn").addEventListener("click", clearImage);
 imgInput.addEventListener("change", () => {
@@ -79,6 +81,7 @@ imgInput.addEventListener("change", () => {
   img.onerror = () => { alert("مقدرتش أفتح الصورة دي."); clearImage(); };
   img.src = url;
 });
+}
 
 // حماية: تحويل أي نص إلى نص آمن قبل عرضه في الصفحة
 function escapeHTML(str) {
